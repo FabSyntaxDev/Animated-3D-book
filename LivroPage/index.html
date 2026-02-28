@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>O Livro Virtual - Personalizado</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=EB+Garamond:wght@400;500;700&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+    <div class="scene">
+        <!-- Barra Lateral de Configurações -->
+        <button class="menu-btn" id="menuBtn">⚙️</button>
+        <div class="side-menu" id="sideMenu">
+            <h3>Configurações</h3>
+            <div class="menu-section">
+                <label>Quantidade de Páginas:</label>
+                <input type="number" id="pageCountInput" min="2" max="100" step="2" value="4">
+                <button id="applyPagesBtn">Reiniciar Livro</button>
+            </div>
+            <div class="menu-section">
+                <h4>Capa</h4>
+                <label>Cor do Couro:</label>
+                <input type="color" id="coverColorInput" value="#3d2b1f">
+                <label>Foto da Capa:</label>
+                <input type="file" id="coverImageInput" accept="image/*">
+                <button id="removeImageBtn">Remover Foto</button>
+            </div>
+            <div class="menu-section">
+                <h4>Marca-páginas</h4>
+                <ul id="bookmarkList"></ul>
+            </div>
+        </div>
+
+        <!-- Smartphone (Acessório de Vídeo) -->
+        <div class="smartphone">
+            <div class="phone-body">
+                <div class="phone-screen">
+                    <video id="localVideoPlayer" controls
+                        style="display: none; width: 100%; height: 100%; object-fit: cover;"></video>
+                    <div class="phone-placeholder">Clique abaixo para carregar um vídeo</div>
+                </div>
+                <div class="phone-controls" style="justify-content: center; gap: 10px; padding: 10px;">
+                    <label for="localVideoInput" class="upload-icon">📁 Carregar</label>
+                    <button id="removeVideoBtn" class="remove-icon" title="Remover Vídeo">🗑️</button>
+                    <input type="file" id="localVideoInput" accept="video/*" style="display: none;">
+                </div>
+            </div>
+            <div class="phone-reflection"></div>
+        </div>
+
+        <!-- O Livro -->
+        <div class="book" id="book">
+            <!-- Páginas geradas via JS -->
+        </div>
+
+        <!-- Bloco de Notas -->
+        <div class="notepad">
+            <div class="notepad-header">Anotações Rápidas</div>
+            <textarea id="notepadArea" placeholder="Escreva algo aqui..."></textarea>
+        </div>
+
+        <!-- Controles de Navegação -->
+        <div class="controls">
+            <button id="prevBtn">Anterior</button>
+            <button id="markBtn">🔖 Marcar</button>
+            <button id="nextBtn">Próxima</button>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+
+</html>
